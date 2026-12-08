@@ -9,7 +9,7 @@
       "pop_in_geofence": 51703.03854201363
     }
   ],
-  "robotaxis": 13,
+  "robotaxis": 15,
   "valid_from": "2026-07-27",
   "source": "robotaxi_tracker"
 }

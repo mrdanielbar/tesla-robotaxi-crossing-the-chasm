@@ -3,18 +3,18 @@
     "slug": "austin",
     "residents": 797485.6,
     "goal": 3190,
-    "current": 833,
-    "pct_goal": 26.112852664576803,
-    "weekly": 0.03465216460467069,
-    "as_of": "2026-12-09",
+    "current": 836,
+    "pct_goal": 26.20689655172414,
+    "weekly": 0.034421967151882615,
+    "as_of": "2026-12-10",
     "window_start": "2026-10-31",
-    "window_end": "2026-12-09",
+    "window_end": "2026-12-10",
     "window_n0": 689,
-    "window_n1": 833,
-    "source": "Robotaxi Tracker, Fleet growth · Tesla · Austin, monthly in-service unsupervised counts; window 31 Oct 2026 (689) to 9 Dec 2026 (833). https://robotaxitracker.com",
-    "note": "Longest clean recent window is the post-Cybercab 31 Oct–9 Dec 2026 span. An 8-week window would include the October Cybercab step-change and was not used.",
+    "window_n1": 836,
+    "source": "Robotaxi Tracker, Fleet growth · Tesla · Austin, monthly in-service unsupervised counts; window 31 Oct 2026 (689) to 10 Dec 2026 (836). https://robotaxitracker.com",
+    "note": "Longest clean recent window is the post-Cybercab 31 Oct–10 Dec 2026 span. An 8-week window would include the October Cybercab step-change and was not used.",
     "date_50": null,
-    "weeks_to_50": 19.06912379723203,
+    "weeks_to_50": 19.088275529338652,
     "date_50_label": null,
     "date_source": null
   },
@@ -22,20 +22,20 @@
     "slug": "austin-2026-11-09",
     "residents": 988627.6894958428,
     "goal": 3955,
-    "current": 833,
-    "pct_goal": 21.061946902654867,
-    "weekly": 0.03465216460467069,
-    "as_of": "2026-12-09",
+    "current": 836,
+    "pct_goal": 21.137800252844503,
+    "weekly": 0.034421967151882615,
+    "as_of": "2026-12-10",
     "window_start": "2026-10-31",
-    "window_end": "2026-12-09",
+    "window_end": "2026-12-10",
     "window_n0": 689,
-    "window_n1": 833,
-    "source": "Robotaxi Tracker, Fleet growth · Tesla · Austin, monthly in-service unsupervised counts; window 31 Oct 2026 (689) to 9 Dec 2026 (833). https://robotaxitracker.com",
-    "note": "Longest clean recent window is the post-Cybercab 31 Oct–9 Dec 2026 span. An 8-week window would include the October Cybercab step-change and was not used.",
+    "window_n1": 836,
+    "source": "Robotaxi Tracker, Fleet growth · Tesla · Austin, monthly in-service unsupervised counts; window 31 Oct 2026 (689) to 10 Dec 2026 (836). https://robotaxitracker.com",
+    "note": "Longest clean recent window is the post-Cybercab 31 Oct–10 Dec 2026 span. An 8-week window would include the October Cybercab step-change and was not used.",
     "date_50": "Jul 2027",
-    "weeks_to_50": 25.379348598270983,
+    "weeks_to_50": 25.43998935243723,
     "date_50_label": "Jul 2027",
-    "date_source": "S-curve model, base case (K=residents/250, r fitted on Austin 31 Oct–9 Dec 2026)"
+    "date_source": "S-curve model, base case (K=residents/250, r fitted on Austin 31 Oct–10 Dec 2026)"
   },
   "bay-area": {
     "slug": "bay-area",
@@ -63,7 +63,7 @@
     "current": 271,
     "pct_goal": 9.495444989488437,
     "weekly": null,
-    "as_of": "2026-12-09",
+    "as_of": "2026-12-10",
     "window_start": null,
     "window_end": null,
     "window_n0": null,
@@ -73,16 +73,16 @@
     "date_50": "Dec 2027",
     "weeks_to_50": null,
     "date_50_label": "Dec 2027",
-    "date_source": "S-curve model, base case (K=residents/250, r fitted on Austin 31 Oct–9 Dec 2026)"
+    "date_source": "S-curve model, base case (K=residents/250, r fitted on Austin 31 Oct–10 Dec 2026)"
   },
   "fort-worth": {
     "slug": "fort-worth",
     "residents": 457281.030284414,
     "goal": 1829,
-    "current": 56,
-    "pct_goal": 3.06178239475123,
+    "current": 57,
+    "pct_goal": 3.116457080371788,
     "weekly": null,
-    "as_of": "2026-12-09",
+    "as_of": "2026-12-10",
     "window_start": null,
     "window_end": null,
     "window_n0": null,
@@ -92,7 +92,7 @@
     "date_50": "Jul 2028",
     "weeks_to_50": null,
     "date_50_label": "Jul 2028",
-    "date_source": "S-curve model, base case (K=residents/250, r fitted on Austin 31 Oct–9 Dec 2026)"
+    "date_source": "S-curve model, base case (K=residents/250, r fitted on Austin 31 Oct–10 Dec 2026)"
   },
   "houston": {
     "slug": "houston",
@@ -101,7 +101,7 @@
     "current": 160,
     "pct_goal": 3.1948881789137378,
     "weekly": null,
-    "as_of": "2026-12-09",
+    "as_of": "2026-12-10",
     "window_start": null,
     "window_end": null,
     "window_n0": null,
@@ -111,16 +111,16 @@
     "date_50": "May 2028",
     "weeks_to_50": null,
     "date_50_label": "May 2028",
-    "date_source": "S-curve model, base case (K=residents/250, r fitted on Austin 31 Oct–9 Dec 2026)"
+    "date_source": "S-curve model, base case (K=residents/250, r fitted on Austin 31 Oct–10 Dec 2026)"
   },
   "miami": {
     "slug": "miami",
     "residents": 530186.0524264503,
     "goal": 2121,
-    "current": 21,
-    "pct_goal": 0.9900990099009901,
+    "current": 28,
+    "pct_goal": 1.3201320132013201,
     "weekly": null,
-    "as_of": "2026-12-09",
+    "as_of": "2026-12-10",
     "window_start": null,
     "window_end": null,
     "window_n0": null,
@@ -130,7 +130,7 @@
     "date_50": "Jan 2029",
     "weeks_to_50": null,
     "date_50_label": "Jan 2029",
-    "date_source": "S-curve model, base case (K=residents/250, r fitted on Austin 31 Oct–9 Dec 2026)"
+    "date_source": "S-curve model, base case (K=residents/250, r fitted on Austin 31 Oct–10 Dec 2026)"
   },
   "orlando": {
     "slug": "orlando",
@@ -139,7 +139,7 @@
     "current": 15,
     "pct_goal": 4.1551246537396125,
     "weekly": null,
-    "as_of": "2026-12-09",
+    "as_of": "2026-12-10",
     "window_start": null,
     "window_end": null,
     "window_n0": null,
@@ -149,16 +149,16 @@
     "date_50": "May 2028",
     "weeks_to_50": null,
     "date_50_label": "May 2028",
-    "date_source": "S-curve model, base case (K=residents/250, r fitted on Austin 31 Oct–9 Dec 2026)"
+    "date_source": "S-curve model, base case (K=residents/250, r fitted on Austin 31 Oct–10 Dec 2026)"
   },
   "san-antonio": {
     "slug": "san-antonio",
     "residents": 1039288.84325364,
     "goal": 4157,
-    "current": 66,
-    "pct_goal": 1.5876834255472698,
+    "current": 65,
+    "pct_goal": 1.5636276160692808,
     "weekly": null,
-    "as_of": "2026-12-09",
+    "as_of": "2026-12-10",
     "window_start": null,
     "window_end": null,
     "window_n0": null,
@@ -168,7 +168,7 @@
     "date_50": "Sep 2028",
     "weeks_to_50": null,
     "date_50_label": "Sep 2028",
-    "date_source": "S-curve model, base case (K=residents/250, r fitted on Austin 31 Oct–9 Dec 2026)"
+    "date_source": "S-curve model, base case (K=residents/250, r fitted on Austin 31 Oct–10 Dec 2026)"
   },
   "tampa": {
     "slug": "tampa",
@@ -177,7 +177,7 @@
     "current": 28,
     "pct_goal": 6.511627906976744,
     "weekly": null,
-    "as_of": "2026-12-09",
+    "as_of": "2026-12-10",
     "window_start": null,
     "window_end": null,
     "window_n0": null,
@@ -187,6 +187,6 @@
     "date_50": "Feb 2028",
     "weeks_to_50": null,
     "date_50_label": "Feb 2028",
-    "date_source": "S-curve model, base case (K=residents/250, r fitted on Austin 31 Oct–9 Dec 2026)"
+    "date_source": "S-curve model, base case (K=residents/250, r fitted on Austin 31 Oct–10 Dec 2026)"
   }
 }

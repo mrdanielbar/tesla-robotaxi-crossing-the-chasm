@@ -15,7 +15,7 @@
       "pop_in_geofence": 8217.756784863506
     }
   ],
-  "robotaxis": 28,
+  "robotaxis": 236,
   "valid_from": "2026-11-16",
   "source": "tesla_map"
 }

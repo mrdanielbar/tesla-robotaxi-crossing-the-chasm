@@ -14,7 +14,7 @@ Per million residents is the primary scale. Per 100,000 is a secondary column on
 python3 analysis/dalma/build_dalma.py
 ```
 
-`fetch_inputs.py` re-downloads the public files and rewrites `raw/`. It needs the packages in `requirements.txt`.
+`fetch_inputs.py` re-downloads the public files and rewrites `raw/`. It needs the packages in `requirements.txt`. The repository gitignore ignores every `raw/` directory, so these small extracts are tracked with `git add -f analysis/dalma/raw`.
 
 ```bash
 python3 analysis/dalma/fetch_inputs.py

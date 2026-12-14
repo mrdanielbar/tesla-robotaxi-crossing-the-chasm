@@ -1,0 +1,5 @@
+# Used by fetch_inputs.py only. build_dalma.py is the Python standard library.
+pandas>=2.2
+openpyxl>=3.1
+pyogrio>=0.9
+shapely>=2.0

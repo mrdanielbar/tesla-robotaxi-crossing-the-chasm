@@ -2,7 +2,7 @@
 
 Plan only. This document does not change site code, geofence polygons, or data files.
 
-**Generalization split:** Population and urban-area vehicle-miles per person generalize, because Census place estimates and FHWA Table HM-71 cover all 50 of the largest U.S. cities; rideshare trip volume, price per mile, deadhead share, trip length, peak shape, wait time, and center-versus-outskirts trip share do not, because no public series covers 45 of those 50 cities.
+**Generalization split:** Population and urban-area vehicle-miles per person are widely published (50/50 of the largest U.S. cities). Rideshare trip volume, price per mile, deadhead share, trip length, peak shape, wait time, and center-versus-outskirts trip share are thin coverage (2/50 or 0/50), under about 25 of those 50 cities.
 
 Source of the model: James Douma's public thread of 30 March 2024, https://x.com/jamesdouma/status/1774199547272851471. The figures below are the extracted calibration targets. They are not re-measured results. A later calibration either reproduces them from the Chicago trip file or records the gap.
 
@@ -20,30 +20,28 @@ Extracted targets:
 
 The live site stores a rounded form of the people-per-car result: `douma_ratio` 250 and `avg_annual_mi_per_robotaxi` 49626 in `geofences/data/cards.json`. The 250 is a transferred constant. The 49,626 is a single Austin week of Tesla driverless miles (site method note), not a national rideshare measurement.
 
-## Coverage rule
+## Thin coverage
 
-Every input this plan treats as portable must be readily available public data for at least 45 of the 50 largest U.S. cities. "Largest" means incorporated places (and consolidated cities) ranked by Census population. Coverage is scored against that list.
+Coverage is counted against the 50 largest U.S. cities: incorporated places and consolidated cities ranked by Census population. In the Census 2020 place list of places with 50,000 or more people, the 50th row is Arlington, Texas, at 394,266 on 1 April 2020 (Census redistricting place file). Vintage 2025 still publishes every incorporated place, and its 15th city, Columbus, Ohio, is 938,396 on 1 July 2025 (Census Vintage 2025 release, 14 May 2026, Table 5). No place near the ACS 65,000 line can enter that top 50. A series published for every place, or every place of 65,000 or more, therefore covers 50/50.
 
-Anchor for the cutoff: in the Census 2020 place list of places with 50,000 or more people, the 50th row is Arlington, Texas, at 394,266 on 1 April 2020 (Census redistricting place file). Vintage 2025 still publishes every incorporated place, and its 15th city, Columbus, Ohio, is 938,396 on 1 July 2025 (Census Vintage 2025 release, 14 May 2026, Table 5). No place near the ACS 65,000 line can enter that top 50. An input whose published universe is "every place" or "every place of 65,000 or more" therefore covers 50 of 50.
+A metric whose public coverage is under about 25 of those 50 cities is flagged thin coverage. The flag records the count. It does not drop the Chicago trip file as the calibration baseline, and it does not drop site geofence figures as local plug-ins. Each metric below states its count: 50/50, 2/50, 1/50, 0/50, or unverified.
 
-An input that fails the bar is a city-specific gap. It may still be used in the Chicago calibration, or as a plug-in on a geofence the site already has. It is not a generalized scaler.
-
-Transferred model constants (the 250 ratio, the $0.28 per mile vehicle cost, the 5 percent discount rate) are assumptions. They are not data series and they do not receive a coverage score.
+Transferred model constants (the 250 ratio, the $0.28 per mile vehicle cost, the 5 percent discount rate) are assumptions. They are not data series and they do not receive a coverage count.
 
 ## 1. What generalizes, and the scaling input
 
-These are the parts that can move to another large U.S. city from public inputs, with a working error target of 20–30 percent. Each row names the scaling input, the source, and the coverage estimate.
+These are the parts that can move to another large U.S. city from public inputs, with a working error target of 20–30 percent. Each row names the scaling input, the source, and the coverage count.
 
-| Model part | Scaling input | Source | Coverage vs top 50 | Error target |
+| Model part | Scaling input | Source | Coverage count | Error target |
 |---|---|---|---|---|
 | Saturation fleet, before a travel-intensity adjustment | Population of the geography being sized | U.S. Census Bureau, Population Estimates Program, Vintage 2025, all incorporated places. Chicago city is 2,731,585 on 1 July 2025 (same release, Table 5). Austin city is 1,002,632. Miami city is 489,812 (QuickFacts, Vintage 2025). | 50/50. The ranking itself is this series. | Population is a count, not a model error. The 20–30 percent target applies after the constant below is applied. |
-| Same fleet, people-per-car constant | None. `douma_ratio` 250 is the site constant. Cross-check: 10,000 / 2,731,585 = 273 people per car (est., thread fleet divided by Vintage 2025 Chicago city population). 273 is 9 percent above 250 (est.). | Thread for 10,000; Census for population; `cards.json` for 250. | The constant was fit in one city. It is allowed to travel only because the population input covers 50/50 and the Chicago cross-check is inside 20 percent (est.). | Keep 250 until the Chicago week is reproduced. Replacing 250 with the reproduced people-per-car figure is a calibration result, still (est.) until that week is published. |
-| Travel intensity used to adjust the fleet | Daily vehicle-miles per person in the federal-aid urbanized area that contains the city, divided by the same rate for the Chicago, IL–IN urbanized area | FHWA Highway Statistics 2024, Table HM-71, 22 January 2026, https://www.fhwa.dot.gov/policyinformation/statistics/2024/hm71.cfm. Universe: federal-aid urbanized areas of 50,000 or more people. | 50/50 on that universe rule, because a top-50 city is larger than 50,000 people and sits in an urbanized area at least that large. The 2023 edition notes that a state can leave an area unreported. This plan confirmed the Chicago, Austin, and Miami–Fort Lauderdale rows in the 2024 table. A full name-join of all 50 cities was not done. Any later miss is a gap for that city, not an imputed value. | The rate is measured. Using it as a stand-in for rideshare demand is the modeling step. See the band below. |
-| National vehicle count implied by "Chicago is about 1 percent of U.S. urban population" | Chicago city population and the national urban population | Census 2020 urban population 265,149,027, 80.0 percent of 331,449,281 (Census urban-area facts, updated June 2023). Chicago city Census 2020 population 2,746,388. Share = 1.036 percent (est.). Inverse × 10,000 vehicles ≈ 965,000 vehicles (est.). | National totals plus one city. The population input exists for every top-50 city, so the same identity can be computed for any of them. | The arithmetic is inside 20 percent of the thread's "about 1 million" (est.). It sizes a fleet. It does not size profit. |
-| U.S. vehicle-miles in the ceiling case | National vehicle-miles, times an assumed share | FHWA VM-2, the national series this repo already uses (VM-2 2025 total stored in the site method notes). | One national total. It is not a per-city series. Allocation down to a top-50 city uses HM-71, which is the row above. | The 50 percent share and the $0.40 per mile floor are thread assumptions. They fail as public inputs. Only the VMT denominator generalizes. |
-| Land area for the idle-car count | Square miles of land | Census QuickFacts / Gazetteer land area for every place. Chicago city land area 227.73 square miles in 2020 (QuickFacts); 2024 Gazetteer `ALAND_SQMI` 227.748. | 50/50. | Area is measured. The "10 idle cars per square mile" multiplier is a thread constant. Wait times attached to that density do not generalize (section 2). |
+| Same fleet, people-per-car constant | None. `douma_ratio` 250 is the site constant. Cross-check: 10,000 / 2,731,585 = 273 people per car (est., thread fleet divided by Vintage 2025 Chicago city population). 273 is 9 percent above 250 (est.). | Thread for 10,000; Census for population; `cards.json` for 250. | The constant was fit in one city. Population, the input it multiplies, is 50/50, and the Chicago cross-check is inside 20 percent (est.). | Keep 250 until the Chicago week is reproduced. Replacing 250 with the reproduced people-per-car figure is a calibration result, still (est.) until that week is published. |
+| Travel intensity used to adjust the fleet | Daily vehicle-miles per person in the federal-aid urbanized area that contains the city, divided by the same rate for the Chicago, IL–IN urbanized area | FHWA Highway Statistics 2024, Table HM-71, 22 January 2026, https://www.fhwa.dot.gov/policyinformation/statistics/2024/hm71.cfm. Universe: federal-aid urbanized areas of 50,000 or more people. | 50/50 on that universe rule, because a top-50 city is larger than 50,000 people and sits in an urbanized area at least that large. The 2023 edition notes that a state can leave an area unreported. This plan confirmed the Chicago, Austin, and Miami–Fort Lauderdale rows in the 2024 table. A full name-join of all 50 cities was not done. Any later miss is recorded for that city and is not imputed. | The rate is measured. Using it as a stand-in for rideshare demand is the modeling step. See the band below. |
+| National vehicle count implied by "Chicago is about 1 percent of U.S. urban population" | Chicago city population and the national urban population | Census 2020 urban population 265,149,027, 80.0 percent of 331,449,281 (Census urban-area facts, updated June 2023). Chicago city Census 2020 population 2,746,388. Share = 1.036 percent (est.). Inverse × 10,000 vehicles ≈ 965,000 vehicles (est.). | City population 50/50. National urban population is one national total. | The arithmetic is inside 20 percent of the thread's "about 1 million" (est.). It sizes a fleet. It does not size profit. |
+| U.S. vehicle-miles in the ceiling case | National vehicle-miles, times an assumed share | FHWA VM-2, the national series this repo already uses (VM-2 2025 total stored in the site method notes). | Not a per-city series (one national total). Allocation to a top-50 city uses HM-71, which is 50/50. | The 50 percent share and the $0.40 per mile floor are thread assumptions, not published city metrics. Only the VMT denominator is a published series. |
+| Land area for the idle-car count | Square miles of land | Census QuickFacts / Gazetteer land area for every place. Chicago city land area 227.73 square miles in 2020 (QuickFacts); 2024 Gazetteer `ALAND_SQMI` 227.748. | 50/50. | Area is measured. The "10 idle cars per square mile" multiplier is a thread constant. Wait times attached to that density are thin coverage (0/50) in section 2. |
 
-### Fleet formula that stays on inputs which pass the bar
+### Fleet formula from the widely published inputs
 
 For a geography whose population is `P`:
 
@@ -64,19 +62,19 @@ HM-71 2024 daily vehicle-miles per person (est., thousands of daily miles × 1,0
 
 Austin and Miami urbanized areas sit inside a 30 percent band of Chicago's vehicle-miles per person (est.). Dallas–Fort Worth and Atlanta do not (est.). Population-only scaling (the site's current `douma_goal`) is an acceptable 20–30 percent transfer for Austin and Miami on this one measured dimension, and it is not acceptable for every top-50 urban area. The VMT-per-person multiplier is what makes the fleet formula eligible for the whole top 50.
 
-What that band does not cover: rideshare's share of those vehicle-miles. No public series measures that share in 45 of the 50 cities. After the HM-71 adjustment, the remaining error is unmeasured and can exceed 30 percent (est.). Publish the adjusted fleet as (est.) with that caveat. Do not publish it as a ±20 percent fact.
+What that band does not cover: rideshare's share of those vehicle-miles. Trip-level rideshare data are 2/50 (thin coverage). After the HM-71 adjustment, the remaining error is unmeasured and can exceed 30 percent (est.). Publish the adjusted fleet as (est.) with that caveat. Do not publish it as a ±20 percent fact.
 
 ### Public series considered and kept out of the minimum set
 
-These pass, or may pass, the 45-of-50 bar and still do not measure a Douma quantity inside a known 20–30 percent error. They are not generalized inputs.
+These series are widely published, or their city join is unverified, and they still do not measure a Douma quantity inside a known 20–30 percent error. They are not in the minimum fleet formula.
 
-| Series | Coverage estimate | Why it is not in the minimum set |
+| Series | Coverage count | Why it is not in the minimum set |
 |---|---|---|
 | ACS 1-year table B08301, means of transportation to work, including the taxicab line. Census publishes 1-year ACS for every place of 65,000 or more. | 50/50 | Taxicab-to-work is not a rideshare trip count. Most rideshare trips are not journeys to work. The error against TNC volume is unquantified and is not assumed to be inside 20–30 percent. |
 | LEHD LODES workplace and residence totals, all states and the District of Columbia, with Census place boundaries | 50/50 | Counts jobs, not TNC trips. Do not convert a downtown job share into a downtown trip share. |
 | EIA Electric Power Monthly Table 5.6.A, average retail electricity price by state, all 50 states and the District of Columbia | 50/50 at state grain, so every top-50 city inherits its state | The thread's $0.28 per mile is not split into energy and depreciation. Applying a state price would require inventing that split. Leave $0.28 as a transferred assumption. |
-| Texas A&M Transportation Institute, 2025 Urban Mobility Report, 101 urban areas. This repo already stores Austin at 64 annual hours of delay per auto commuter and Miami at 93. | Unverified against the top 50. Austin and Miami are inside the 101. A join of all 50 city names to those 101 areas was not done, so this plan does not claim 45/50. | Until that join is published, delay hours are a gap, not a scaler. They also measure auto-commuter delay, not pickup wait time. |
-| FHWA HPMS clipped to a city boundary | The national HPMS file is public and TIGER place boundaries exist for every place, so a clip is possible for 50/50. It is a multi-gigabyte build, not a published city table. | HM-71 is the readily published form. Use HPMS clips only where this repo has already computed them (section 3 plug-ins). |
+| Texas A&M Transportation Institute, 2025 Urban Mobility Report, 101 urban areas. This repo already stores Austin at 64 annual hours of delay per auto commuter and Miami at 93. | Unverified. Austin and Miami are inside the 101. A join of all 50 city names to those 101 areas was not done. | Until that join is published, the count stays unverified, so delay hours are not used as a scaler. They also measure auto-commuter delay, not pickup wait time. |
+| FHWA HPMS clipped to a city boundary | 50/50. The national HPMS file is public and TIGER place boundaries exist for every place. It is a multi-gigabyte build, not a published city table. | HM-71 is the readily published form. Use HPMS clips only where this repo has already computed them (section 3 plug-ins). |
 
 ### Site density shrink is a different model
 
@@ -84,34 +82,34 @@ These pass, or may pass, the 45-of-50 bar and still do not measure a Douma quant
 
 QuickFacts city density for Chicago in 2020 is 12,059.8 people per square mile on 227.73 square miles. The site's 13,163 figure is the densest-90-percent measure. The idle-car check in section 3 uses the QuickFacts land area, not 13,163.
 
-## 2. What is inherently area-specific
+## 2. Area-specific metrics and thin coverage
 
-Chicago's open Transportation Network Providers trip files are unusually rich: every reported trip, with start and end rounded to 15 minutes, duration, miles, fare rounded to $2.50, tip rounded to $1, trip total, and pickup and dropoff community area and census tract (tracts suppressed in some cases). From 2023 the files also include the percent of time and distance inside the city. A 2025 U.S. Department of Energy / ORNL review of shared-mobility data states that, as of 2023, only Chicago and New York City regularly published TNC trip-level open data. That is 2 of 50, far under 45. New York's feed is the Taxi and Limousine Commission trip records. It can be a second calibration city later. It does not supply Austin or Miami.
+Chicago's open Transportation Network Providers trip files are unusually rich: every reported trip, with start and end rounded to 15 minutes, duration, miles, fare rounded to $2.50, tip rounded to $1, trip total, and pickup and dropoff community area and census tract (tracts suppressed in some cases). From 2023 the files also include the percent of time and distance inside the city. A 2025 U.S. Department of Energy / ORNL review of shared-mobility data states that, as of 2023, only Chicago and New York City regularly published TNC trip-level open data. That is 2/50, thin coverage. New York's feed is the Taxi and Limousine Commission trip records. It can be a second calibration city later. It does not supply Austin or Miami.
 
 Deadhead miles are not a column even in Chicago. The thread's 5 million unpaid miles are inferred.
 
-| Model part | Per-city input it actually needs | What exists | Coverage estimate | Verdict |
+| Model part | Per-city input it actually needs | What exists | Coverage count | Flag |
 |---|---|---|---|---|
-| Trip volume and trips per capita | Count of TNC trips in the same geography as the population | Chicago TNP trips, by year file, on data.cityofchicago.org: 2018–2022 `m6dm-c72p`; 2023–2024 `n26f-ihde`; 2025– `6dvr-xwnh`; 2026 `8bbv-3wbe`. NYC TLC trip records are the other confirmed trip-level feed (ORNL, as of 2023). | 2/50 confirmed for trip-level open data. A later feed would still leave the count far under 45 unless dozens of cities opened files. | City-specific gap outside Chicago and New York. |
-| Paid miles, mean and median trip length, trip minutes | `trip_miles` and `trip_seconds` on each trip | Same Chicago and NYC feeds. 15-minute rounding in Chicago limits duration. | 2/50 | City-specific gap. ACS commute time is a different quantity and is not a substitute (section 1). |
-| Peak simultaneous rides and the peak profile | Overlapping trips by time of day and day of week | Same feeds, and only there. Chicago timestamps are rounded to 15 minutes, so the peak count is coarse. | 2/50 | City-specific gap. The 10,000 / 6,500 sizing ratio does not travel as a measured input. |
-| Share of trips in the center, the outskirts, and the rest of the region | Trip ends coded to neighborhoods or tracts | Chicago community areas and tracts. NYC taxi zones. LODES can map jobs for every city and must not be relabeled as this share. | 2/50 for trips | City-specific gap. |
-| Price per paid mile and revenue | Fare, taxes, and tip consistent with the thread's $2.25 and the separate "about $4 per mile" | Chicago `fare` and `trip_total`, with fare rounded to $2.50, so a $2.25 average cannot be exact. NYC fare breakdown is more detailed. No public current fare table covers the other large cities. Commercial fare scrapes are not open data. | 2/50 | City-specific gap. Revenue, gross profit, the 80 percent margin, and the present-value story stay in Chicago. |
-| Deadhead share and the step from $0.28 to $0.42 per fleet mile | Unpaid miles, or empty time between trips | Not reported in the Chicago TNP schema. Not reported in a national file. | 0/50 observed | City-specific gap, including Chicago. Carry the thread's unpaid-mile ratio only as a labeled prior. |
-| Pickup wait time (30–60 seconds, under 2 minutes) | Idle vehicles, street speeds, and the spatial clustering of requests | The idle-density rule needs land area, which passes the bar. Speeds on the National Performance Management Research Data Set are not a readily public city table. TTI delay is unverified against the top 50 and is not a wait time. | Wait time: 0/50 as a public series | City-specific gap. Compute `10 × land area` everywhere as an idle-stock floor (est.), and do not attach the Chicago wait times to that floor. |
-| $0.28 per mile vehicle cost, $25,000 and $20,000 vehicle prices, 5 percent, 10 years | No city field. These are thread assumptions. | EIA state electricity prices pass the bar and still cannot be applied without an energy share the thread does not give. | Not a data input | Transfer as assumptions, or drop them. They are not confirmed city facts. |
-| This site's geofence area and current robotaxi count | A service polygon and an in-service fleet | `fence_extras.json` and `cards.json` for the cities this site maps. Robotaxi Tracker counts are community estimates for operating cities. | Well under 45/50. Most large cities have no robotaxi geofence and no public in-service count. | Plug-ins for Austin and Miami in section 3. Gaps for the generalized model. |
-| `avg_annual_mi_per_robotaxi` 49626 | Driverless miles and cars in one Austin week | Site method: Tesla Robotaxi Safety Report, Austin week ending 18 October 2026. | 1 city, 1 week | Not a generalized input. Do not use it as Douma's 55,000 miles. Those are different measurements. |
+| Trip volume and trips per capita | Count of TNC trips in the same geography as the population | Chicago TNP trips, by year file, on data.cityofchicago.org: 2018–2022 `m6dm-c72p`; 2023–2024 `n26f-ihde`; 2025– `6dvr-xwnh`; 2026 `8bbv-3wbe`. NYC TLC trip records are the other confirmed trip-level feed (ORNL, as of 2023). | 2/50 confirmed for trip-level open data. | Thin coverage. Outside Chicago and New York the count is not in an open trip file. |
+| Paid miles, mean and median trip length, trip minutes | `trip_miles` and `trip_seconds` on each trip | Same Chicago and NYC feeds. 15-minute rounding in Chicago limits duration. | 2/50 | Thin coverage. ACS commute time is a different quantity and is not a substitute (section 1). |
+| Peak simultaneous rides and the peak profile | Overlapping trips by time of day and day of week | Same feeds, and only there. Chicago timestamps are rounded to 15 minutes, so the peak count is coarse. | 2/50 | Thin coverage. The 10,000 / 6,500 sizing ratio does not travel as a measured input. |
+| Share of trips in the center, the outskirts, and the rest of the region | Trip ends coded to neighborhoods or tracts | Chicago community areas and tracts. NYC taxi zones. LODES can map jobs for every city and must not be relabeled as this share. | 2/50 for trips | Thin coverage. |
+| Price per paid mile and revenue | Fare, taxes, and tip consistent with the thread's $2.25 and the separate "about $4 per mile" | Chicago `fare` and `trip_total`, with fare rounded to $2.50, so a $2.25 average cannot be exact. NYC fare breakdown is more detailed. No public current fare table covers the other large cities. Commercial fare scrapes are not open data. | 2/50 | Thin coverage. Revenue, gross profit, the 80 percent margin, and the present-value story stay in Chicago. |
+| Deadhead share and the step from $0.28 to $0.42 per fleet mile | Unpaid miles, or empty time between trips | Not reported in the Chicago TNP schema. Not reported in a national file. | 0/50 observed | Thin coverage, including Chicago. Carry the thread's unpaid-mile ratio only as a labeled prior. |
+| Pickup wait time (30–60 seconds, under 2 minutes) | Idle vehicles, street speeds, and the spatial clustering of requests | The idle-density rule needs land area, which is 50/50. Speeds on the National Performance Management Research Data Set are not a readily public city table. TTI delay is unverified against the top 50 and is not a wait time. | 0/50 as a public wait-time series. TTI city join: unverified. | Thin coverage. Compute `10 × land area` everywhere as an idle-stock floor (est.), and do not attach the Chicago wait times to that floor. |
+| $0.28 per mile vehicle cost, $25,000 and $20,000 vehicle prices, 5 percent, 10 years | No city field. These are thread assumptions. | EIA state electricity prices are 50/50 at state grain and still cannot be applied without an energy share the thread does not give. | Not a per-city series (thread assumptions). EIA, if split out later: 50/50. | Transfer as assumptions, or drop them. They are not confirmed city facts. |
+| This site's geofence area and current robotaxi count | A service polygon and an in-service fleet | `fence_extras.json` and `cards.json` for the cities this site maps. Robotaxi Tracker counts are community estimates for operating cities. | Unverified as an exact top-50 count. The site files name service areas for Austin, Dallas, Houston, Fort Worth, San Antonio, Tampa, Orlando, Miami, and the Bay Area, which is under about 25 of 50. | Thin coverage. Plug-ins for Austin and Miami in section 3. |
+| `avg_annual_mi_per_robotaxi` 49626 | Driverless miles and cars in one Austin week | Site method: Tesla Robotaxi Safety Report, Austin week ending 18 October 2026. | 1/50 | Thin coverage. Do not use it as Douma's 55,000 miles. Those are different measurements. |
 
 ### Texas and Florida proxies
 
 No statewide trip-level TNC file was confirmed for Texas or Florida in this review.
 
-Confirmed, and still gaps:
+Confirmed, and thin coverage:
 
-- RideAustin published trip records for about June 2016 through April 2017 on data.world (about 1.5 million trips, one nonprofit operator during a period when the large TNCs were not operating in Austin). Historical, one operator, one city. Not the current market. Excluded.
-- Seattle requires quarterly aggregate TNC reports (city of Seattle business-regulation pages), which shows how a city can publish totals without a trip file. Seattle is not Austin or Miami, and a quarterly city report is not a 45-city series.
-- The ORNL review cites annual aggregate ridership reports for the District of Columbia and Massachusetts. Aggregates, two jurisdictions, not 45 cities.
+- RideAustin published trip records for about June 2016 through April 2017 on data.world (about 1.5 million trips, one nonprofit operator during a period when the large TNCs were not operating in Austin). Historical, one operator, one city (1/50). Not the current market. Excluded.
+- Seattle requires quarterly aggregate TNC reports (city of Seattle business-regulation pages), which shows how a city can publish totals without a trip file. Seattle is not Austin or Miami. Coverage 1/50, thin coverage.
+- The ORNL review cites annual aggregate ridership reports for the District of Columbia and Massachusetts. Aggregates, two jurisdictions. That is under about 25 of the top 50 cities, so thin coverage. An exact top-50 city count for those reports was not joined (unverified beyond the two named jurisdictions).
 - Miami International Airport pickup activity for Uber and Lyft in 2016–2018 was reported by Miami Today on 25 June 2019 (airport pickups, not citywide trips, and not a current open dataset). Excluded. Whether the airport still publishes a machine-readable series was not confirmed. Unverified as a current source.
 - Austin-Bergstrom's ground-transportation system tracks TNC entries for the airport's own use (trade press, 2020). A public trip-count series for that airport was not confirmed. Unverified.
 
@@ -125,7 +123,7 @@ Every derived number below is (est.). Source counts are cited in sections 1 and 
 
 ### Step A — Chicago calibration baseline
 
-Purpose: replace the thread's rounded week with sums from the public trip file, then freeze the people-per-car constant. This step uses a dataset that fails the 45-of-50 bar on purpose. It is the baseline, not a template to copy trip rates from.
+Purpose: replace the thread's rounded week with sums from the public trip file, then freeze the people-per-car constant. This step uses a trip file with thin coverage (2/50) on purpose. It is the baseline, not a template to copy trip rates from.
 
 Minimum inputs:
 
@@ -154,7 +152,7 @@ Optional check, still not a generalization: trips per person in Chicago versus t
 
 ### Step B — Austin
 
-Minimum inputs that pass the bar:
+Minimum inputs (population 50/50, HM-71 50/50, land area 50/50):
 
 1. Population of the geography being sized. Two geographies, not one blended number.
    - City: Census Vintage 2025, Austin city, 1,002,632 on 1 July 2025. Rank 12 in that release's Table 5, the same rank the site prints.
@@ -164,7 +162,7 @@ Minimum inputs that pass the bar:
    - City land area: take it from Census QuickFacts or the Gazetteer at implementation. Do not copy the geofence area into the city row.
    - Geofence: 443.052649 square miles in `fence_extras.json` for the 9 November 2026 fence (`card_stem` `austin-2026-11-09`).
 
-Site plug-ins that fail the 45-of-50 bar, used only as local context:
+Site plug-ins with thin coverage (unverified as an exact top-50 count, and under about 25 of 50 in the site files), used only as local context:
 
 - Current robotaxis: 849 in `cards.json`. Compare to the goal. Do not use 849 as a Douma input.
 - Card population goal already on the site: `douma_goal` 3,955, which is 988,628 / 250.
@@ -179,13 +177,13 @@ Results to publish, geofence geography:
 
 Reading the three numbers: the idle floor is larger than the entire population-only fleet (est.). Inside this fence the Chicago service rule and the Chicago people-per-car rule describe different fleets. The service-level claim (30–60 second pickups) does not transfer to the Austin fence on these inputs. Publish both fleets and stop. Do not add 4,431 to 5,072; the thread does not say the idle floor sits on top of a fleet that was itself sized without idle stock. The Chicago check in Step A is what decides whether the floor is already inside the demand fleet.
 
-Error band for the Austin geofence fleet: ±30 percent (est.) around 5,072 only if rideshare trips per person scale with HM-71 vehicle-miles per person. The +28 percent intensity gap versus Chicago is measured (est.) and is inside the allowed band. The rideshare-share residual is not measured in Austin and can push the result outside 30 percent (est.). Revenue, deadhead, trip length, and wait time: no band, because the inputs fail the coverage rule. Leave them as Chicago assumptions or omit them.
+Error band for the Austin geofence fleet: ±30 percent (est.) around 5,072 only if rideshare trips per person scale with HM-71 vehicle-miles per person. The +28 percent intensity gap versus Chicago is measured (est.) and is inside the allowed band. The rideshare-share residual is not measured in Austin and can push the result outside 30 percent (est.). Revenue, deadhead, trip length, and wait time: no band, because those inputs are thin coverage (2/50 or 0/50). Leave them as Chicago assumptions or omit them.
 
 City-proper variant, for a like-with-like comparison to Chicago city: fleet = (1,002,632 / 250) × (24.82 / 19.35) = 5,144 (est.). Attach the idle floor only after the Gazetteer land area is read. Do not apply 443.05 square miles to the city population.
 
 ### Step C — Miami
 
-Minimum inputs that pass the bar:
+Minimum inputs (population 50/50, HM-71 50/50, land area 50/50):
 
 1. Population, again as two geographies.
    - City: Census Vintage 2025, Miami city, 489,812 on 1 July 2025. The site's rank label is #41. That rank is the site's Vintage 2025 place rank, not a figure recomputed here.
@@ -195,7 +193,7 @@ Minimum inputs that pass the bar:
    - City: Census QuickFacts or Gazetteer at implementation.
    - Geofence: 59.130867 square miles in `fence_extras.json` (16 November 2026 fence).
 
-Site plug-ins that fail the bar:
+Site plug-ins with thin coverage (same unverified top-50 count as Austin, under about 25 of 50 in the site files):
 
 - Current robotaxis: 238 in `cards.json`.
 - Population goal on the card: `douma_goal` 2,121, which is 530,186 / 250.
@@ -208,7 +206,7 @@ Results to publish, geofence geography:
 - Intensity-adjusted fleet = 2,121 × (24.03 / 19.35) = 2,634 (est.).
 - Idle-stock floor = 10 × 59.130867 = 591 cars (est.).
 
-The idle floor is well below the demand fleet (est.), which is the Chicago pattern (demand fleet above the area floor) rather than the Austin-fence pattern. That is a structural comparison, not a measured wait time. Wait time, deadhead, trip length, peak shape, and price per mile stay gaps.
+The idle floor is well below the demand fleet (est.), which is the Chicago pattern (demand fleet above the area floor) rather than the Austin-fence pattern. That is a structural comparison, not a measured wait time. Wait time (0/50), deadhead (0/50), trip length (2/50), peak shape (2/50), and price per mile (2/50) stay thin coverage.
 
 Error band: ±30 percent (est.) around 2,634 under the same rideshare-follows-VMT-per-person assumption. The measured intensity gap is +24 percent (est.), inside the band. The same unmeasured rideshare-share residual applies, and Miami's tourist and airport trips make that residual a real risk rather than a footnote. No dollar band.
 
@@ -216,7 +214,7 @@ City-proper variant: fleet = (489,812 / 250) × (24.03 / 19.35) = 2,433 (est.). 
 
 ### What not to do in any step
 
-- Do not scale Chicago's $1.25 billion, $1 billion profit, or 80 percent margin by population. Price and deadhead fail the coverage bar.
+- Do not scale Chicago's $1.25 billion, $1 billion profit, or 80 percent margin by population. Price is thin coverage (2/50) and deadhead is thin coverage (0/50).
 - Do not treat airport pickup counts, RideAustin, or ACS taxicab commute as the missing trip file.
 - Do not change `douma_ratio`, card goals, or geofence files as part of this plan. A later implementation can replace 250 only after Step A publishes a reproduced people-per-car figure.
 

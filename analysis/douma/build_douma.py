@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build the Dalma coefficient table from the raw CSVs in raw/.
+"""Build the Douma coefficient table from the raw CSVs in raw/.
 
 Chicago is the anchor: every coefficient is the city's metric divided by
 Chicago's metric, and Chicago's composite is 1. The geometric mean uses the
@@ -9,7 +9,7 @@ in the markdown table.
 
 Run fetch_inputs.py first if raw/ is empty. Then:
 
-    python3 analysis/dalma/build_dalma.py
+    python3 analysis/douma/build_douma.py
 """
 
 from __future__ import annotations
@@ -21,8 +21,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 RAW = ROOT / "raw"
-OUT_CSV = ROOT / "dalma_coefficients.csv"
-OUT_MD = ROOT / "dalma_table.md"
+OUT_CSV = ROOT / "douma_coefficients.csv"
+OUT_MD = ROOT / "douma_table.md"
 
 # Seven scaling metrics. Empty miles and wait time have no coefficient.
 # The fleet column is computed from the composite, so it is not an eighth input.
@@ -272,7 +272,7 @@ def write_outputs(rows: list[dict]) -> None:
     tesla_n = sum(row["tesla_robotaxis"] != "" for row in rows)
     thin_n = sum(row["thin"] == "thin" for row in rows)
     lines = [
-        "# Dalma coefficient",
+        "# Douma coefficient",
         "",
         "Chicago = 1.00. Cities are sorted by the composite, high to low.",
         "",
@@ -313,7 +313,7 @@ def write_outputs(rows: list[dict]) -> None:
             "",
             "`Excl. rail` is the geometric mean of the peak, commute-minute, and jobs coefficients only. It drops both the rail coefficient and the jobs+transit coefficient.",
             "",
-            "Population, station counts, job counts, and the per-million rates are in `dalma_coefficients.csv`. Sources and the two known issues with this composite are in `README.md`.",
+            "Population, station counts, job counts, and the per-million rates are in `douma_coefficients.csv`. Sources and the two known issues with this composite are in `README.md`.",
             "",
         ]
     )

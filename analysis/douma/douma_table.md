@@ -1,4 +1,4 @@
-# Dalma coefficient
+# Douma coefficient
 
 Chicago = 1.00. Cities are sorted by the composite, high to low.
 
@@ -63,4 +63,4 @@ Coverage of coefficients: peak delay 50/50, commute minutes 50/50, rail stations
 
 `Excl. rail` is the geometric mean of the peak, commute-minute, and jobs coefficients only. It drops both the rail coefficient and the jobs+transit coefficient.
 
-Population, station counts, job counts, and the per-million rates are in `dalma_coefficients.csv`. Sources and the two known issues with this composite are in `README.md`.
+Population, station counts, job counts, and the per-million rates are in `douma_coefficients.csv`. Sources and the two known issues with this composite are in `README.md`.

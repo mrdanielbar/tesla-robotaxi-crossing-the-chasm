@@ -1,6 +1,6 @@
-# Dalma coefficient
+# Douma coefficient
 
-The Dalma coefficient scales a city's metrics into Chicago terms. Chicago is 1.00. "Dalma" refers to James Douma's Chicago robotaxi model, which sizes that city at 10,000 cars.
+The Douma coefficient scales a city's metrics into Chicago terms. Chicago is 1.00. "Douma" refers to James Douma's Chicago robotaxi model, which sizes that city at 10,000 cars.
 
 This folder does not change the map site. The site's rounded target is 400 cars per 100,000 residents (one per 250). The anchor here is Douma's 10,000 cars divided by Chicago's Vintage 2025 population of 2,731,585, which is 3,660.88 cars per million residents, rounded half-up to **3,661 per million** (366.1 per 100,000, one car per 273 residents).
 
@@ -8,20 +8,20 @@ Per million residents is the primary scale. Per 100,000 is a secondary column on
 
 ## Rebuild
 
-`build_dalma.py` uses only the Python standard library and regenerates `dalma_coefficients.csv` and `dalma_table.md` from `raw/`:
+`build_douma.py` uses only the Python standard library and regenerates `douma_coefficients.csv` and `douma_table.md` from `raw/`:
 
 ```bash
-python3 analysis/dalma/build_dalma.py
+python3 analysis/douma/build_douma.py
 ```
 
-`fetch_inputs.py` re-downloads the public files and rewrites `raw/`. It needs the packages in `requirements.txt`. The repository gitignore ignores every `raw/` directory, so these small extracts are tracked with `git add -f analysis/dalma/raw`.
+`fetch_inputs.py` re-downloads the public files and rewrites `raw/`. It needs the packages in `requirements.txt`. The repository gitignore ignores every `raw/` directory, so these small extracts are tracked with `git add -f analysis/douma/raw`.
 
 ```bash
-python3 analysis/dalma/fetch_inputs.py
-python3 analysis/dalma/build_dalma.py
+python3 analysis/douma/fetch_inputs.py
+python3 analysis/douma/build_douma.py
 ```
 
-A second run of `build_dalma.py` reproduces the same two output files.
+A second run of `build_douma.py` reproduces the same two output files.
 
 ## Definition
 
@@ -56,7 +56,7 @@ Dallas and Fort Worth share the Dallas–Fort Worth–Arlington delay figure, an
 
 Jobs+transit double-counts the rail and jobs coefficients. It is their average, and that average then enters the geometric mean beside the rail coefficient and the jobs coefficient, so those two metrics are in the composite twice.
 
-Leaving a zero rail coefficient out of the geometric mean nudges those cities up. A small positive rail coefficient stays in the mean and pulls it down, which is why Albuquerque (one commuter station) and Mesa (one light-rail station) rank at the bottom, below many cities with no rail at all. The dagger (†) in `dalma_table.md` marks every city whose rail coefficient was dropped. The zero still affects jobs+transit, because that term averages the zero with the jobs coefficient. `Excl. rail` is the column that drops both the rail coefficient and the jobs+transit term.
+Leaving a zero rail coefficient out of the geometric mean nudges those cities up. A small positive rail coefficient stays in the mean and pulls it down, which is why Albuquerque (one commuter station) and Mesa (one light-rail station) rank at the bottom, below many cities with no rail at all. The dagger (†) in `douma_table.md` marks every city whose rail coefficient was dropped. The zero still affects jobs+transit, because that term averages the zero with the jobs coefficient. `Excl. rail` is the column that drops both the rail coefficient and the jobs+transit term.
 
 ## Sources
 

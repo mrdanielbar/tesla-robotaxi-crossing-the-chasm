@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Download public inputs and write the raw CSVs that build_dalma.py reads.
+"""Download public inputs and write the raw CSVs that build_douma.py reads.
 
 Nothing here is imputed. A city with no heavy-rail, light-rail, or commuter-rail
 station inside its Census place boundary gets a station count of 0.
@@ -81,7 +81,7 @@ STATE_ABBR = {
 
 
 def fetch(url: str) -> bytes:
-    req = urllib.request.Request(url, headers={"User-Agent": "dalma-coefficient/1.0"})
+    req = urllib.request.Request(url, headers={"User-Agent": "douma-coefficient/1.0"})
     with urllib.request.urlopen(req, timeout=180) as response:
         return response.read()
 

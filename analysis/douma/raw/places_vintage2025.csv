@@ -1,0 +1,51 @@
+rank_pop,geoid,city,census_name,state,state_name,pop_vintage2025
+1,3651000,New York,New York city,NY,New York,8584629
+2,0644000,Los Angeles,Los Angeles city,CA,California,3869089
+3,1714000,Chicago,Chicago city,IL,Illinois,2731585
+4,4835000,Houston,Houston city,TX,Texas,2397315
+5,0455000,Phoenix,Phoenix city,AZ,Arizona,1665481
+6,4260000,Philadelphia,Philadelphia city,PA,Pennsylvania,1574281
+7,4865000,San Antonio,San Antonio city,TX,Texas,1548422
+8,0666000,San Diego,San Diego city,CA,California,1406106
+9,4819000,Dallas,Dallas city,TX,Texas,1329491
+10,4827000,Fort Worth,Fort Worth city,TX,Texas,1028117
+11,1235000,Jacksonville,Jacksonville city,FL,Florida,1017689
+12,4805000,Austin,Austin city,TX,Texas,1002632
+13,0668000,San Jose,San Jose city,CA,California,989814
+14,3712000,Charlotte,Charlotte city,NC,North Carolina,964784
+15,3918000,Columbus,Columbus city,OH,Ohio,938396
+16,1836003,Indianapolis,Indianapolis city (balance),IN,Indiana,901116
+17,0667000,San Francisco,San Francisco city,CA,California,826079
+18,5363000,Seattle,Seattle city,WA,Washington,784777
+19,0820000,Denver,Denver city,CO,Colorado,740613
+20,4752006,Nashville,Nashville-Davidson metropolitan government (balance),TN,Tennessee,721074
+21,4055000,Oklahoma City,Oklahoma City city,OK,Oklahoma,719849
+22,1150000,Washington,Washington city,DC,District of Columbia,693645
+23,4824000,El Paso,El Paso city,TX,Texas,683012
+24,3240000,Las Vegas,Las Vegas city,NV,Nevada,679817
+25,2507000,Boston,Boston city,MA,Massachusetts,672973
+26,2622000,Detroit,Detroit city,MI,Michigan,649095
+27,2148006,Louisville,Louisville/Jefferson County metro government (balance),KY,Kentucky,641962
+28,4159000,Portland,Portland city,OR,Oregon,635109
+29,4748000,Memphis,Memphis city,TN,Tennessee,609647
+30,2404000,Baltimore,Baltimore city,MD,Maryland,569997
+31,5553000,Milwaukee,Milwaukee city,WI,Wisconsin,562407
+32,3502000,Albuquerque,Albuquerque city,NM,New Mexico,556588
+33,0627000,Fresno,Fresno city,CA,California,555549
+34,0477000,Tucson,Tucson city,AZ,Arizona,548371
+35,0664000,Sacramento,Sacramento city,CA,California,536449
+36,1304000,Atlanta,Atlanta city,GA,Georgia,529110
+37,2938000,Kansas City,Kansas City city,MO,Missouri,521220
+38,0446000,Mesa,Mesa city,AZ,Arizona,513656
+39,3755000,Raleigh,Raleigh city,NC,North Carolina,506306
+40,0816000,Colorado Springs,Colorado Springs city,CO,Colorado,494743
+41,1245000,Miami,Miami city,FL,Florida,489812
+42,3137000,Omaha,Omaha city,NE,Nebraska,488797
+43,5182000,Virginia Beach,Virginia Beach city,VA,Virginia,453737
+44,0643000,Long Beach,Long Beach city,CA,California,450469
+45,0653000,Oakland,Oakland city,CA,California,440838
+46,2743000,Minneapolis,Minneapolis city,MN,Minnesota,430324
+47,0603526,Bakersfield,Bakersfield city,CA,California,422165
+48,4075000,Tulsa,Tulsa city,OK,Oklahoma,416209
+49,1271000,Tampa,Tampa city,FL,Florida,413554
+50,0804000,Aurora,Aurora city,CO,Colorado,410053
